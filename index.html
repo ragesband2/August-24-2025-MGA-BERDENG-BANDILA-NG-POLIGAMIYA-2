@@ -1,0 +1,186 @@
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Berdeng Bandila ng Poligamiya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flags {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .flag {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flag:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .flag::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .flag:hover::after {
+            opacity: 1;
+            top: calc(100% + 5px);
+        }
+        
+        .summary {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .summary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 600px) {
+            .flags {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .flag {
+                height: 60px;
+                width: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🟢 MGA BERDENG BANDILA NG POLIGAMIYA 🟢</h1>
+        
+        <div class="flags">
+            <div class="flag" data-text="Pahintulot mula sa lahat ng mga kasama" onclick="speak('Pahintulot mula sa lahat ng mga kasama')">✅</div>
+            <div class="flag" data-text="Buksan at tapat na komunikasyon" onclick="speak('Buksan at tapat na komunikasyon')">💬</div>
+            <div class="flag" data-text="Kabataan at katatagan ng emosyon" onclick="speak('Kabataan at katatagan ng emosyon')">🧠</div>
+            <div class="flag" data-text="Pantay na paggalang sa bawat isa" onclick="speak('Pantay na paggalang sa bawat isa')">⚖️</div>
+            <div class="flag" data-text="Itinakda na malusog na hangganan" onclick="speak('Itinakda na malusog na hangganan')">🚧</div>
+            <div class="flag" data-text="Partikular na mga halaga at layunin" onclick="speak('Partikular na mga halaga at layunin')">🎯</div>
+            <div class="flag" data-text="Respeto sa autonomiya ng indibidwal" onclick="speak('Respeto sa autonomiya ng indibidwal')">👤</div>
+            <div class="flag" data-text="Kasanayan sa paglutas ng alitan" onclick="speak('Kasanayan sa paglutas ng alitan')">🤝</div>
+            <div class="flag" data-text="Katapatan sa pinansyal" onclick="speak('Katapatan sa pinansyal')">💰</div>
+            <div class="flag" data-text="Kaalaman sa batas at pagsunod" onclick="speak('Kaalaman sa batas at pagsunod')">⚖️</div>
+        </div>
+        
+        <div class="summary" onclick="speakSummary()">
+            📜 Tandaan, ang tunay na koneksyon ay lumalago kapag maraming puso ang nagpipili nang libre. Ang poligamiya na ginagawa nang tama ay nagdadalubhasa sa pagkakaiba, nagpaparangal sa pagpili, at bumubuo ng mas matatag na komunidad kaysa sa restriktibong monogamiya. Kapag lahat ng partido ay sumusuporta at nakikipag-usap nang bukas, ang pagmamahal ay lumalawak sa halip na maghihiwalay. Tanggapin ang kalayaan na mahalin ang marami habang respeto sa bawat indibidwal na paglalakbay. 🌈
+        </div>
+    </div>
+    <script>
+        function speak(text) {
+            // Tingnan kung suportado ang speech synthesis
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Ikonigura ang mga setting ng boses
+                utterance.rate = 0.9;      // Mas mabagal na bilis para sa mas mahusay na pag-unawa
+                utterance.pitch = 1.0;     // Normal na tono
+                utterance.volume = 1.0;    // Buong dami ng boses
+                
+                // Subukan na i-set ang babaeng boses (karaniwan para sa mga AI assistant)
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.toLowerCase().includes('samantha') ||
+                    voice.lang === 'en-US'
+                );
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                // Sabihin ang teksto
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, hindi suportado ng iyong browser ang text-to-speech!");
+            }
+        }
+        
+        function speakSummary() {
+            speak("Tandaan, ang tunay na koneksyon ay lumalago kapag maraming puso ang nagpipili nang libre. Ang poligamiya na ginagawa nang tama ay nagdadalubhasa sa pagkakaiba, nagpaparangal sa pagpili, at bumubuo ng mas matatag na komunidad kaysa sa restriktibong monogamiya. Kapag lahat ng partido ay sumusuporta at nakikipag-usap nang bukas, ang pagmamahal ay lumalawak sa halip na maghihiwalay. Tanggapin ang kalayaan na mahalin ang marami habang respeto sa bawat indibidwal na paglalakbay.");
+        }
+        
+        // Mag-load ng mga boses pagkatapos ma-load ang pahina
+        window.addEventListener('load', () => {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.onvoiceschanged = () => {
+                    // Matagumpay na na-load ang mga boses
+                };
+            }
+        });
+    </script>
+</body>
+</html>
